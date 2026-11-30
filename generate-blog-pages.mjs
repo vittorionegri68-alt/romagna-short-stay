@@ -240,14 +240,22 @@ function descrizioneBreve(sommario) {
   const s = String(sommario).trim().replace(/\s+/g, " ");
   if (s.length <= LIMITE_DESC) return s;
 
-  const frasi = s.match(/[^.!?]+[.!?]+(\s|$)/g);
-  if (frasi) {
+  // Si divide solo su una punteggiatura seguita da spazio, con un lookbehind,
+  // cosi' non si perde niente del testo. Con /[^.!?]+[.!?]+(\s|$)/g il primo
+  // tentativo di match falliva su un punto non seguito da spazio, per esempio
+  // dentro "Schema.org", e match() ripartiva piu' avanti scartando in silenzio
+  // tutto quello che veniva prima. Misurato il 30/11/2026 su aim-vns: nove
+  // description cominciavano a meta' parola e una perdeva la prima frase
+  // intera, 157 caratteri. Su Casa Cavour e RAB il difetto era inerte solo
+  // perche' nessun sommario conteneva un punto senza spazio dopo.
+  const frasi = s.split(/(?<=[.!?])\s+/);
+  if (frasi.length > 1) {
     let acc = "";
     for (const f of frasi) {
-      if ((acc + f).trim().length > LIMITE_DESC) break;
-      acc += f;
+      const prova = acc ? `${acc} ${f}` : f;
+      if (prova.length > LIMITE_DESC) break;
+      acc = prova;
     }
-    acc = acc.trim();
     if (acc.length >= 70) return acc;
   }
 
