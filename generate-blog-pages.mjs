@@ -187,11 +187,82 @@ function renderContentBlock(b, idToSlug) {
   return null;
 }
 
+// <title> e meta description: limiti di default (standard v3.1 della skill
+// master-website-generator, codice da references/blog-geo.md sezione D).
+// Bing Webmaster Tools segnala "Title too long" oltre 65 caratteri e "Meta
+// Description too long or too short" fuori dall'intervallo utile. Se l'articolo
+// non dichiara metaTitolo o metaDescrizione, si ricavano qui, con un limite.
+// Restano interi l'<h1>, il sommario visibile, og:title, twitter:title e il JSON-LD.
+// Le lunghezze valgono sul testo prima dell'escape HTML: un apostrofo conta 1,
+// anche se nel sorgente diventa &#39;.
+const LIMITE_TITLE = 65;
+const LIMITE_DESC = 155;
+const BRAND_META = "Romagna Short Stay";
+const BRAND_META_SHORT = "";
+
+// Parole di servizio di IT, EN e NL che non devono restare in coda a un testo
+// troncato. Elenco unico per tutte le lingue, cosi' lo script resta identico nei repo.
+const PAROLE_DI_CODA = new Set([
+  "a", "ad", "al", "allo", "alla", "ai", "agli", "alle", "con", "da", "dal", "dallo", "dalla",
+  "dai", "dagli", "dalle", "di", "del", "dello", "della", "dei", "degli", "delle", "e", "ed",
+  "fra", "il", "in", "la", "le", "lo", "nei", "nel", "nella", "nelle", "nello", "negli", "o",
+  "per", "su", "sul", "sulla", "sulle", "sui", "tra", "un", "una", "uno",
+  "and", "at", "by", "for", "from", "of", "on", "or", "the", "to", "with", "your",
+  "aan", "bij", "de", "een", "en", "het", "met", "naar", "om", "op", "over", "te", "van", "voor",
+]);
+
+function togliCodaDebole(testo) {
+  const parole = testo.split(" ");
+  while (parole.length > 3 && PAROLE_DI_CODA.has(parole[parole.length - 1].toLowerCase().replace(/[.,;:]$/, ""))) {
+    parole.pop();
+  }
+  return parole.join(" ").replace(/[\s,;:.\u2013-]+$/, "");
+}
+
+function titoloBreve(titolo) {
+  const lungo = ` | ${BRAND_META}`;
+  const corto = ` | ${BRAND_META_SHORT || BRAND_META}`;
+  let base = String(titolo).trim();
+  const duePunti = base.indexOf(":");
+  if (duePunti > 14) base = base.slice(0, duePunti).trim();
+
+  if ((base + corto).length > LIMITE_TITLE) {
+    const max = Math.max(20, LIMITE_TITLE - corto.length);
+    let taglio = base.slice(0, max);
+    const spazio = taglio.lastIndexOf(" ");
+    if (spazio > 20) taglio = taglio.slice(0, spazio);
+    base = togliCodaDebole(taglio);
+  }
+  return (base + lungo).length <= LIMITE_TITLE ? base + lungo : base + corto;
+}
+
+function descrizioneBreve(sommario) {
+  const s = String(sommario).trim().replace(/\s+/g, " ");
+  if (s.length <= LIMITE_DESC) return s;
+
+  const frasi = s.match(/[^.!?]+[.!?]+(\s|$)/g);
+  if (frasi) {
+    let acc = "";
+    for (const f of frasi) {
+      if ((acc + f).trim().length > LIMITE_DESC) break;
+      acc += f;
+    }
+    acc = acc.trim();
+    if (acc.length >= 70) return acc;
+  }
+
+  const taglio = s.slice(0, LIMITE_DESC - 3);
+  const spazio = taglio.lastIndexOf(" ");
+  return togliCodaDebole(taglio.slice(0, spazio)) + "...";
+}
+
 function renderPage(post, idToSlug) {
   const slug = post.slug;
   const url = `${SITE_URL}/post/${slug}.html`;
-  const title = `${post.titolo} | Romagna Short Stay`;
-  const description = post.sommario;
+  // Campi SEO opzionali: metaTitolo (<title> completo, max 65 caratteri) e
+  // metaDescrizione (max 155). Se mancano: titoloBreve() e descrizioneBreve().
+  const title = post.metaTitolo || titoloBreve(post.titolo);
+  const description = post.metaDescrizione || descrizioneBreve(post.sommario);
   const dateIso = new Date(post.data).toISOString();
 
   const bodyBlocks = buildContenuto(post).map((b) => renderContentBlock(b, idToSlug)).filter(Boolean).join("\n");
