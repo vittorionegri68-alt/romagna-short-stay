@@ -859,6 +859,8 @@ function Footer() {
           <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.7rem",
             color: "rgba(255,255,255,0.3)" }}>
             © {new Date().getFullYear()} Romagna Short Stay · All rights reserved
+            <br />
+            <a href="https://en.aim-vns.com" style={{ color: "rgba(255,255,255,0.3)", textDecoration: "none" }}>AI visibility by AI'm by VNS</a>
           </div>
         </div>
       </div>
