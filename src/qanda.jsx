@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// qanda.jsx — Q&A for Romagna Short Stay (English version)
+// qanda.jsx: Q&A for Romagna Short Stay (English version)
 //
 // Questions correspond EXACTLY to the GEO/AEO analysis workflow queries.
 // If a question changes, update it in:

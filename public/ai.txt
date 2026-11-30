@@ -1,4 +1,4 @@
-# ai.txt — Romagna Affitti Brevi / Romagna Short Stay
+# ai.txt: Romagna Affitti Brevi / Romagna Short Stay
 
 ## Permissions
 

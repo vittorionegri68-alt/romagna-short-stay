@@ -1,10 +1,10 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// posts.jsx — Blog articles for Romagna Short Stay (English version)
+// posts.jsx: Blog articles for Romagna Short Stay (English version)
 //
 // How to add a new article:
 // 1. Copy the template block below
 // 2. Fill in all fields
-// 3. Save — the article appears automatically in the blog section
+// 3. Save, the article appears automatically in the blog section
 //
 // Content structure:
 //   { tipo: "paragrafo", testo: "..." }

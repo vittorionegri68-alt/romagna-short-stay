@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// strutture.js — Property data for Romagna Short Rentals
+// strutture.js: Property data for Romagna Short Rentals
 //
 // To add a new property:
 // 1. Create folder src/assets/Strutture/<name>/
@@ -8,7 +8,7 @@
 // 4. Copy the template below and fill in all fields
 // ─────────────────────────────────────────────────────────────────────────────
 
-// ── TEMPLATE — copy this block to add a new property ─────────────────────────
+// ── TEMPLATE: copy this block to add a new property ─────────────────────────
   // {
   //   id: "property-name",
   //   nome: "Property Name",
