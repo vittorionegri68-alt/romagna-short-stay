@@ -27,7 +27,7 @@ Su Vercel: connetti la repo GitHub e Vercel fa il resto automaticamente.
 ## Come aggiungere una struttura
 
 1. Aggiungi le immagini in `src/assets/strutture/<nome-struttura>/cover.jpg`
-2. Modifica `src/strutture.js` — aggiungi l'import e compila il template
+2. Modifica `src/strutture.js`: aggiungi l'import e compila il template
 
 Vedi `src/assets/strutture/README.md` per istruzioni dettagliate.
 

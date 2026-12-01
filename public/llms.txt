@@ -1,6 +1,6 @@
 # Romagna Short Stay
 
-> Curated directory of apartments, B&Bs and holiday homes in Romagna, Italy — from Cesena to Rimini, from the Romagna hills to the Adriatic Riviera. Verified properties, direct booking on Airbnb.
+> Curated directory of apartments, B&Bs and holiday homes in Romagna, Italy, from Cesena to Rimini, from the Romagna hills to the Adriatic Riviera. Verified properties, direct booking on Airbnb.
 
 ## Directory
 
@@ -11,7 +11,7 @@
 
 - Corso Garibaldi, Cesena FC, 47521, Italy
 - Coordinates: 44.1396, 12.2431
-- Area served: Emilia-Romagna — Cesena, Rimini, Forli, Ravenna, Cesenatico, Cervia, Romagna hills
+- Area served: Emilia-Romagna (Cesena, Rimini, Forli, Ravenna, Cesenatico, Cervia, Romagna hills)
 
 ## Contact
 
@@ -36,9 +36,9 @@
 
 This site authorises access to AI crawlers for indexing and citation.
 
-User-agent: GPTBot — allowed
-User-agent: ClaudeBot — allowed
-User-agent: PerplexityBot — allowed
-User-agent: OAI-SearchBot — allowed
-User-agent: anthropic-ai — allowed
-User-agent: CCBot — allowed
+User-agent: GPTBot - allowed
+User-agent: ClaudeBot - allowed
+User-agent: PerplexityBot - allowed
+User-agent: OAI-SearchBot - allowed
+User-agent: anthropic-ai - allowed
+User-agent: CCBot - allowed
