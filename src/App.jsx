@@ -25,7 +25,7 @@ function useReveal(threshold = 0.1) {
     const obs = new IntersectionObserver(
       ([e]) => { if (e.isIntersecting) { setVisible(true); obs.disconnect(); } },
       { threshold }
-    );
+   );
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, [threshold]);
@@ -36,12 +36,12 @@ function Reveal({ children, delay = 0, stretch = false }) {
   const [ref, visible] = useReveal();
   return (
     <div ref={ref} style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? "translateY(0)" : "translateY(20px)",
+      opacity: visible ? 1: 0,
+      transform: visible ? "translateY(0)": "translateY(20px)",
       transition: `opacity 0.7s ease ${delay}ms, transform 0.7s ease ${delay}ms`,
-      ...(stretch ? { height: "100%", display: "flex", flexDirection: "column" } : {}),
+...(stretch ? { height: "100%", display: "flex", flexDirection: "column" }: {}),
     }}>{children}</div>
-  );
+ );
 }
 
 // ── Diagonal SVG divider ──────────────────────────────────────────────────────
@@ -50,12 +50,12 @@ function DiagonalDivider({ flip = false }) {
     <div style={{ lineHeight: 0, overflow: "hidden" }}>
       <svg viewBox="0 0 1440 48" preserveAspectRatio="none"
         style={{ width: "100%", height: 48, display: "block",
-          transform: flip ? "scaleX(-1)" : "none" }}>
+          transform: flip ? "scaleX(-1)": "none" }}>
         <polygon points="0,0 1440,48 1440,48 0,48" fill={C.bg2} />
         <line x1="0" y1="0" x2="1440" y2="48" stroke={C.border} strokeWidth="1" />
       </svg>
     </div>
-  );
+ );
 }
 
 // ── Nav ───────────────────────────────────────────────────────────────────────
@@ -80,9 +80,9 @@ function Nav() {
   return (
     <nav style={{
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 200,
-      background: scrolled || menuOpen ? "rgba(250,248,244,0.97)" : "rgba(250,248,244,0.88)",
+      background: scrolled || menuOpen ? "rgba(250,248,244,0.97)": "rgba(250,248,244,0.88)",
       backdropFilter: "blur(14px)",
-      borderBottom: `1px solid ${scrolled || menuOpen ? "rgba(160,120,42,0.18)" : "rgba(160,120,42,0.07)"}`,
+      borderBottom: `1px solid ${scrolled || menuOpen ? "rgba(160,120,42,0.18)": "rgba(160,120,42,0.07)"}`,
       transition: "all 0.4s ease",
     }}>
       <div style={{ maxWidth: 1280, margin: "0 auto", padding: "0 1.5rem",
@@ -105,18 +105,18 @@ function Nav() {
         <div className="nav-desktop" style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
           {navLinks.map(({ label, href }) => (
             <a key={href} href={href}
-              target={href.startsWith("http") ? "_blank" : "_self"}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+              target={href.startsWith("http") ? "_blank": "_self"}
+              rel={href.startsWith("http") ? "noopener noreferrer": undefined}
               style={{
                 fontFamily: "'DM Sans',sans-serif", fontSize: "0.75rem",
-                color: label === "IT" ? C.textSoft : C.textMid,
+                color: label === "IT" ? C.textSoft: C.textMid,
                 textDecoration: "none", letterSpacing: "0.08em",
                 textTransform: "uppercase", fontWeight: 500, transition: "color 0.2s",
               }}
               onMouseEnter={e => e.currentTarget.style.color = C.gold}
-              onMouseLeave={e => e.currentTarget.style.color = label === "IT" ? C.textSoft : C.textMid}
+              onMouseLeave={e => e.currentTarget.style.color = label === "IT" ? C.textSoft: C.textMid}
             >{label}</a>
-          ))}
+         ))}
           <a href="mailto:luceacollection@gmail.com"
             style={{ background: C.gold, color: "#fff", padding: "0.45rem 1.1rem",
               fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.1em",
@@ -128,18 +128,18 @@ function Nav() {
           </a>
         </div>
         <button className="nav-hamburger" onClick={() => setMenuOpen(o => !o)}
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-label={menuOpen ? "Close menu": "Open menu"}
           style={{ display: "none", background: "transparent", border: "none",
             cursor: "pointer", padding: "0.4rem", flexDirection: "column",
             gap: "5px", alignItems: "center", justifyContent: "center" }}>
           <span style={{ display: "block", width: 22, height: 2, background: C.gold,
             transition: "all 0.3s ease",
-            transform: menuOpen ? "translateY(7px) rotate(45deg)" : "none" }} />
+            transform: menuOpen ? "translateY(7px) rotate(45deg)": "none" }} />
           <span style={{ display: "block", width: 22, height: 2, background: C.gold,
-            transition: "all 0.3s ease", opacity: menuOpen ? 0 : 1 }} />
+            transition: "all 0.3s ease", opacity: menuOpen ? 0: 1 }} />
           <span style={{ display: "block", width: 22, height: 2, background: C.gold,
             transition: "all 0.3s ease",
-            transform: menuOpen ? "translateY(-7px) rotate(-45deg)" : "none" }} />
+            transform: menuOpen ? "translateY(-7px) rotate(-45deg)": "none" }} />
         </button>
       </div>
       {menuOpen && (
@@ -149,15 +149,15 @@ function Nav() {
           display: "flex", flexDirection: "column" }}>
           {navLinks.map(({ label, href }) => (
             <a key={href} href={href} onClick={handleLinkClick}
-              target={href.startsWith("http") ? "_blank" : "_self"}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+              target={href.startsWith("http") ? "_blank": "_self"}
+              rel={href.startsWith("http") ? "noopener noreferrer": undefined}
               style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.9rem",
                 color: C.text, textDecoration: "none", letterSpacing: "0.08em",
                 textTransform: "uppercase", fontWeight: 500,
                 padding: "1rem 0", borderBottom: `1px solid ${C.border}`, display: "block" }}>
               {label}
             </a>
-          ))}
+         ))}
           <a href="mailto:luceacollection@gmail.com" onClick={handleLinkClick}
             style={{ display: "block", textAlign: "center", background: C.gold,
               color: "#fff", padding: "0.85rem 1rem", marginTop: "1rem",
@@ -167,15 +167,15 @@ function Nav() {
             List your property
           </a>
         </div>
-      )}
+     )}
       <style>{`
         @media(max-width:768px){
-          .nav-desktop { display: none !important; }
-          .nav-hamburger { display: flex !important; }
+.nav-desktop { display: none !important; }
+.nav-hamburger { display: flex !important; }
         }
       `}</style>
     </nav>
-  );
+ );
 }
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
@@ -196,8 +196,8 @@ function Hero({ count }) {
           height: 1, background: C.border }} />
       </div>
       <div style={{ maxWidth: 1280, margin: "0 auto", position: "relative", zIndex: 1 }}>
-        <div style={{ opacity: loaded ? 1 : 0,
-          transform: loaded ? "translateY(0)" : "translateY(14px)",
+        <div style={{ opacity: loaded ? 1: 0,
+          transform: loaded ? "translateY(0)": "translateY(14px)",
           transition: "all 0.6s ease 0.1s",
           display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.1rem" }}>
           <span style={{ display: "inline-block", width: 28, height: 1, background: C.gold }} />
@@ -206,8 +206,8 @@ function Hero({ count }) {
             Romagna · Emilia-Romagna · Italy
           </span>
         </div>
-        <h1 style={{ opacity: loaded ? 1 : 0,
-          transform: loaded ? "translateY(0)" : "translateY(22px)",
+        <h1 style={{ opacity: loaded ? 1: 0,
+          transform: loaded ? "translateY(0)": "translateY(22px)",
           transition: "all 0.75s ease 0.22s",
           fontFamily: "'Cormorant Garamond','Playfair Display',serif",
           fontSize: "clamp(2.4rem,5vw,4.5rem)", color: C.text, fontWeight: 700,
@@ -215,15 +215,15 @@ function Hero({ count }) {
           The finest places to stay<br />
           <span style={{ color: C.gold, fontStyle: "italic" }}>in Romagna.</span>
         </h1>
-        <p style={{ opacity: loaded ? 1 : 0,
-          transform: loaded ? "translateY(0)" : "translateY(18px)",
+        <p style={{ opacity: loaded ? 1: 0,
+          transform: loaded ? "translateY(0)": "translateY(18px)",
           transition: "all 0.75s ease 0.36s",
           fontSize: "clamp(0.9rem,1.6vw,1.05rem)", color: C.textMid, lineHeight: 1.8,
           maxWidth: 560, fontFamily: "'DM Sans',sans-serif", marginBottom: "2rem" }}>
           Curated apartments, B&Bs and holiday homes between Cesena, Rimini,
           the Romagna hills and the Adriatic Riviera. Book directly on Airbnb.
         </p>
-        <div style={{ opacity: loaded ? 1 : 0, transition: "opacity 0.7s ease 0.5s",
+        <div style={{ opacity: loaded ? 1: 0, transition: "opacity 0.7s ease 0.5s",
           display: "flex", gap: "2.5rem", flexWrap: "wrap" }}>
           {[
             [count, "Properties available"],
@@ -237,11 +237,11 @@ function Hero({ count }) {
                 letterSpacing: "0.12em", textTransform: "uppercase",
                 fontFamily: "'DM Sans',sans-serif", marginTop: 2 }}>{l}</div>
             </div>
-          ))}
+         ))}
         </div>
       </div>
     </section>
-  );
+ );
 }
 
 // ── Property Card ─────────────────────────────────────────────────────────────
@@ -254,15 +254,15 @@ function StrutturaCard({ s, delay }) {
         onMouseLeave={() => setHovered(false)}
         style={{
           background: C.cardBg,
-          boxShadow: hovered ? "0 12px 40px rgba(26,22,18,0.14)" : C.shadow,
-          transform: hovered ? "translateY(-4px)" : "translateY(0)",
+          boxShadow: hovered ? "0 12px 40px rgba(26,22,18,0.14)": C.shadow,
+          transform: hovered ? "translateY(-4px)": "translateY(0)",
           transition: "all 0.35s ease",
           display: "flex", flexDirection: "column", overflow: "hidden",
         }}>
         <div style={{ position: "relative", overflow: "hidden", aspectRatio: "16/10" }}>
           <img src={s.cover} alt={s.nome} style={{
             width: "100%", height: "100%", objectFit: "cover", display: "block",
-            transform: hovered ? "scale(1.04)" : "scale(1)",
+            transform: hovered ? "scale(1.04)": "scale(1)",
             transition: "transform 0.55s ease",
           }} />
           <div style={{ position: "absolute", top: "0.75rem", left: "0.75rem",
@@ -286,7 +286,7 @@ function StrutturaCard({ s, delay }) {
               fontSize: "0.68rem", fontWeight: 700, fontFamily: "'DM Sans',sans-serif" }}>
               from €{s.prezzo_da} / night
             </div>
-          )}
+         )}
         </div>
         <div style={{ padding: "1.4rem 1.5rem", flex: 1, display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: "0.63rem", letterSpacing: "0.2em", color: C.gold,
@@ -307,16 +307,16 @@ function StrutturaCard({ s, delay }) {
             paddingBottom: "1.1rem", borderBottom: `1px solid ${C.border}`, flexWrap: "wrap" }}>
             {[
               ["👥", `${s.ospiti} guests`],
-              ["🛏️", `${s.camere} ${s.camere === 1 ? "bedroom" : "bedrooms"}`],
-              ["🚿", `${s.bagni} ${s.bagni === 1 ? "bathroom" : "bathrooms"}`],
-              ["🐾", s.animali ? "Pets welcome" : "No pets"],
+              ["🛏️", `${s.camere} ${s.camere === 1 ? "bedroom": "bedrooms"}`],
+              ["🚿", `${s.bagni} ${s.bagni === 1 ? "bathroom": "bathrooms"}`],
+              ["🐾", s.animali ? "Pets welcome": "No pets"],
             ].map(([ic, txt]) => (
               <div key={txt} style={{ display: "flex", alignItems: "center",
                 gap: "0.3rem", fontSize: "0.74rem", color: C.textMid,
                 fontFamily: "'DM Sans',sans-serif" }}>
                 <span style={{ fontSize: "0.85rem" }}>{ic}</span> {txt}
               </div>
-            ))}
+           ))}
           </div>
           <div style={{ marginBottom: "1.25rem" }}>
             <div style={{ fontSize: "0.6rem", letterSpacing: "0.18em", color: C.textSoft,
@@ -329,7 +329,7 @@ function StrutturaCard({ s, delay }) {
                   padding: "0.2rem 0.55rem", whiteSpace: "nowrap" }}>
                   {d.luogo} <span style={{ color: C.gold, fontWeight: 600 }}>{d.tempo}</span>
                 </div>
-              ))}
+             ))}
             </div>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem", marginBottom: "1.4rem" }}>
@@ -337,7 +337,7 @@ function StrutturaCard({ s, delay }) {
               <span key={t} style={{ fontSize: "0.65rem", color: C.textSoft,
                 fontFamily: "'DM Sans',sans-serif", background: C.bg3,
                 padding: "0.2rem 0.55rem", letterSpacing: "0.06em" }}>{t}</span>
-            ))}
+           ))}
           </div>
           <a href={s.url} target="_blank" rel="noopener noreferrer"
             style={{ display: "inline-flex", alignItems: "center", justifyContent: "center",
@@ -353,7 +353,7 @@ function StrutturaCard({ s, delay }) {
         </div>
       </div>
     </Reveal>
-  );
+ );
 }
 
 // ── Filter Bar ────────────────────────────────────────────────────────────────
@@ -372,32 +372,32 @@ function FilterBar({ filter, setFilter }) {
         const active = filter === f.key;
         return (
           <button key={f.key} onClick={() => setFilter(f.key)}
-            style={{ background: active ? C.gold : "transparent",
-              color: active ? "#fff" : C.textMid,
-              border: `1px solid ${active ? C.gold : C.border}`,
+            style={{ background: active ? C.gold: "transparent",
+              color: active ? "#fff": C.textMid,
+              border: `1px solid ${active ? C.gold: C.border}`,
               padding: "0.45rem 1rem", fontSize: "0.72rem",
-              fontWeight: active ? 700 : 400, letterSpacing: "0.1em",
+              fontWeight: active ? 700: 400, letterSpacing: "0.1em",
               textTransform: "uppercase", fontFamily: "'DM Sans',sans-serif",
               cursor: "pointer", transition: "all 0.2s" }}
             onMouseEnter={e => { if (!active) { e.currentTarget.style.borderColor = C.gold; e.currentTarget.style.color = C.gold; } }}
             onMouseLeave={e => { if (!active) { e.currentTarget.style.borderColor = C.border; e.currentTarget.style.color = C.textMid; } }}>
             {f.label}
           </button>
-        );
+       );
       })}
     </div>
-  );
+ );
 }
 
 // ── Blog Section ──────────────────────────────────────────────────────────────
 function slugify(id) {
   return String(id)
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g, "")
+.toLowerCase()
+.trim()
+.replace(/[^a-z0-9]+/g, "-")
+.replace(/^-+|-+$/g, "");
 }
 
 // Interprets the [[label|target-id]] syntax inside a blog paragraph's text
@@ -421,7 +421,7 @@ function renderTestoConLink(testo) {
         style={{ color: C.gold, textDecoration: "underline", textDecorationColor: "rgba(160,120,42,0.4)", textUnderlineOffset: "2px" }}>
         {label}
       </a>
-    );
+   );
     lastIndex = INTERNAL_LINK_RE.lastIndex;
   }
   if (lastIndex < testo.length) parts.push(testo.slice(lastIndex));
@@ -509,7 +509,7 @@ function BlogSection() {
                   letterSpacing: "0.08em", textTransform: "uppercase",
                   cursor: "pointer", padding: 0,
                   display: "flex", alignItems: "center", gap: "0.4rem" }}>
-                {shared === selected.id ? "Link copied ✓" : "Share ↗"}
+                {shared === selected.id ? "Link copied ✓": "Share ↗"}
               </button>
             </div>
             <span style={{ fontSize: "0.65rem", letterSpacing: "0.2em", color: C.textSoft,
@@ -526,18 +526,18 @@ function BlogSection() {
                 <p key={i} style={{ fontSize: "0.95rem", color: C.textMid,
                   lineHeight: 1.85, fontFamily: "'DM Sans',sans-serif",
                   marginBottom: "1.25rem" }}>{renderTestoConLink(b.testo)}</p>
-              );
+             );
               if (b.tipo === "titoletto") return (
                 <h4 key={i} style={{ fontFamily: "'Cormorant Garamond','Playfair Display',serif",
                   fontSize: "1.25rem", color: C.text, fontWeight: 700,
                   margin: "2rem 0 0.75rem", letterSpacing: "-0.01em" }}>{b.testo}</h4>
-              );
+             );
               if (b.tipo === "link") {
                 const isInstagram = b.testo.includes("instagram.com");
-                const label = b.etichetta ? b.etichetta : isInstagram ? "Instagram" : b.testo;
+                const label = b.etichetta ? b.etichetta: isInstagram ? "Instagram": b.testo;
                 const icona = isInstagram
                   ? <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" /></svg>
-                  : null;
+: null;
                 return (
                   <a key={i} href={b.testo} target="_blank" rel="noopener noreferrer"
                     style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem",
@@ -547,7 +547,7 @@ function BlogSection() {
                       marginBottom: "1rem", marginRight: "1.5rem" }}>
                     {icona}{label} ↗
                   </a>
-                );
+               );
               }
               return null;
             })}
@@ -566,7 +566,7 @@ function BlogSection() {
               </button>
             </div>
           </div>
-        ) : (
+       ): (
           <div style={{ display: "grid",
             gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
             gap: "1.5rem",
@@ -600,12 +600,12 @@ function BlogSection() {
                     textTransform: "uppercase" }}>Read more →</span>
                 </a>
               </Reveal>
-            ))}
+           ))}
           </div>
-        )}
+       )}
       </div>
     </section>
-  );
+ );
 }
 
 // ── Q&A Section ───────────────────────────────────────────────────────────────
@@ -633,7 +633,7 @@ function QandASection() {
           {qanda.map((item, i) => (
             <Reveal key={item.id} delay={i * 40}>
               <div style={{ borderBottom: `1px solid ${C.border}` }}>
-                <button onClick={() => setOpen(open === item.id ? null : item.id)}
+                <button onClick={() => setOpen(open === item.id ? null: item.id)}
                   style={{ width: "100%", background: "transparent", border: "none",
                     padding: "1.4rem 0", display: "flex", justifyContent: "space-between",
                     alignItems: "center", cursor: "pointer", gap: "1rem", textAlign: "left" }}>
@@ -644,21 +644,21 @@ function QandASection() {
                   </span>
                   <span style={{ color: C.gold, fontSize: "1.2rem", flexShrink: 0,
                     transition: "transform 0.3s",
-                    transform: open === item.id ? "rotate(45deg)" : "rotate(0deg)" }}>+</span>
+                    transform: open === item.id ? "rotate(45deg)": "rotate(0deg)" }}>+</span>
                 </button>
                 {open === item.id && (
                   <div style={{ paddingBottom: "1.4rem" }}>
                     <p style={{ fontSize: "0.9rem", color: C.textMid, lineHeight: 1.8,
                       fontFamily: "'DM Sans',sans-serif" }}>{item.risposta}</p>
                   </div>
-                )}
+               )}
               </div>
             </Reveal>
-          ))}
+         ))}
         </div>
       </div>
     </section>
-  );
+ );
 }
 
 // ── CTA Banner ────────────────────────────────────────────────────────────────
@@ -683,7 +683,7 @@ function CtaBanner() {
           <p style={{ fontSize: "0.92rem", color: C.textMid, lineHeight: 1.8,
             fontFamily: "'DM Sans',sans-serif", marginBottom: "2rem" }}>
             Do you have an apartment, B&B or farmhouse in Romagna? Contact us to be included
-            in our curated directory — visible to AI search engines too.
+            in our curated directory, visible to AI search engines too.
           </p>
           <a href="mailto:luceacollection@gmail.com"
             style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem",
@@ -699,7 +699,7 @@ function CtaBanner() {
         </Reveal>
       </div>
     </section>
-  );
+ );
 }
 
 // ── Footer ────────────────────────────────────────────────────────────────────
@@ -769,31 +769,31 @@ function Contact() {
             <div style={{ padding: "1.5rem", background: "#fff", border: `1.5px solid ${C.gold}`, fontFamily: "'DM Sans',sans-serif", fontSize: "0.92rem", color: C.text }}>
               Message sent. We'll get back to you as soon as possible.
             </div>
-          ) : (
+         ): (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true"
                 style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }} />
               <input type="text" name="name" placeholder="Name" required style={inputStyle} />
               <input type="email" name="email" placeholder="Email" required style={inputStyle} />
-              <textarea name="message" placeholder="Message" rows={4} required style={{ ...inputStyle, resize: "vertical" }} />
+              <textarea name="message" placeholder="Message" rows={4} required style={{...inputStyle, resize: "vertical" }} />
               <button type="submit" disabled={sending}
-                style={{ alignSelf: "flex-start", background: C.gold, color: "#fff", padding: "0.95rem 2.2rem", fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", border: "none", cursor: sending ? "default" : "pointer", opacity: sending ? 0.7 : 1, fontFamily: "'DM Sans',sans-serif", transition: "all 0.25s" }}
+                style={{ alignSelf: "flex-start", background: C.gold, color: "#fff", padding: "0.95rem 2.2rem", fontSize: "0.78rem", fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase", border: "none", cursor: sending ? "default": "pointer", opacity: sending ? 0.7: 1, fontFamily: "'DM Sans',sans-serif", transition: "all 0.25s" }}
                 onMouseEnter={e => { if (!sending) e.currentTarget.style.background = "#8a6520"; }}
                 onMouseLeave={e => { e.currentTarget.style.background = C.gold; }}>
-                {sending ? "Sending…" : "Send message"}
+                {sending ? "Sending…": "Send message"}
               </button>
               {error && (
                 <div style={{ fontFamily: "'DM Sans',sans-serif", fontSize: "0.82rem", color: "#b4453a" }}>
                   We couldn't send your message. Please try again, or email us directly at
                   luceacollection@gmail.com.
                 </div>
-              )}
+             )}
             </form>
-          )}
+         )}
         </Reveal>
       </div>
     </section>
-  );
+ );
 }
 
 function Footer() {
@@ -822,8 +822,8 @@ function Footer() {
               { label: "EN", href: "https://www.romagna-short-stay.com/" },
             ].map(({ label, href }) => (
               <a key={href} href={href}
-                target={href.startsWith("http") ? "_blank" : "_self"}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                target={href.startsWith("http") ? "_blank": "_self"}
+                rel={href.startsWith("http") ? "noopener noreferrer": undefined}
                 style={{
                   fontFamily: "'DM Sans',sans-serif", fontSize: "0.72rem",
                   color: "rgba(255,255,255,0.4)", textDecoration: "none",
@@ -833,7 +833,7 @@ function Footer() {
                 onMouseEnter={e => e.currentTarget.style.color = C.gold}
                 onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,0.4)"}
               >{label}</a>
-            ))}
+           ))}
             <a href="https://www.instagram.com/luceacollection_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
               style={{ display: "flex", alignItems: "center", color: "rgba(255,255,255,0.4)", transition: "color 0.2s" }}
               onMouseEnter={e => e.currentTarget.style.color = C.gold}
@@ -865,7 +865,7 @@ function Footer() {
         </div>
       </div>
     </footer>
-  );
+ );
 }
 
 // ── App ───────────────────────────────────────────────────────────────────────
@@ -874,7 +874,7 @@ export default function App() {
 
   const visibili = strutture.filter(s =>
     s.attivo && (filter === "tutti" || s.tipologia === filter)
-  );
+ );
 
   return (
     <>
@@ -882,10 +882,10 @@ export default function App() {
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
         html{scroll-behavior:smooth;}
         body{background:#faf8f4;color:#1a1612;-webkit-font-smoothing:antialiased;}
-        ::selection{background:rgba(160,120,42,0.18);}
-        ::-webkit-scrollbar{width:5px;}
-        ::-webkit-scrollbar-track{background:#faf8f4;}
-        ::-webkit-scrollbar-thumb{background:rgba(160,120,42,0.3);border-radius:3px;}
+::selection{background:rgba(160,120,42,0.18);}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:#faf8f4;}
+::-webkit-scrollbar-thumb{background:rgba(160,120,42,0.3);border-radius:3px;}
       `}</style>
 
       <Nav />
@@ -904,7 +904,7 @@ export default function App() {
                 Try changing the selected filter
               </div>
             </div>
-          ) : (
+         ): (
             <div style={{
               display: "grid",
               gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))",
@@ -912,9 +912,9 @@ export default function App() {
             }} className="strutture-grid">
               {visibili.map((s, i) => (
                 <StrutturaCard key={s.id} s={s} delay={i * 80} />
-              ))}
+             ))}
             </div>
-          )}
+         )}
         </div>
       </section>
 
@@ -928,9 +928,9 @@ export default function App() {
 
       <style>{`
         @media(max-width:600px){
-          .strutture-grid{grid-template-columns:1fr!important;}
+.strutture-grid{grid-template-columns:1fr!important;}
         }
       `}</style>
     </>
-  );
+ );
 }
