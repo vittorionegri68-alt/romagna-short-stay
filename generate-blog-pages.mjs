@@ -29,6 +29,7 @@
 import { readFileSync, writeFileSync, copyFileSync, unlinkSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
+import { ALTERNATE_IDS } from "./blog-alternates.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -36,6 +37,9 @@ const POSTS_PATH = join(ROOT, "src", "posts.jsx");
 const OUT_DIR = join(ROOT, "public", "post");
 
 const SITE_URL = "https://www.romagna-short-stay.com";
+const ALT_SITE_URL = "https://www.romagna-affitti-brevi.it";
+const LANG = "en";
+const ALT_LANG = "it";
 
 // Tracciamento GA4: copiato da index.html (dal tag gtag fino a "<!-- /tracciamento GA4 -->"),
 // così le pagine /post/ registrano visite, referral AI e download con la stessa configurazione della home.
@@ -264,6 +268,30 @@ function descrizioneBreve(sommario) {
   return togliCodaDebole(taglio.slice(0, spazio)) + "...";
 }
 
+// hreflang reciproco fra le due versioni linguistiche dell'articolo.
+// Emessi tre tag: lingua di questo sito, lingua dell'altro sito, e x-default
+// che punta sempre alla versione italiana, come gia' fanno la home e la
+// pagina statica. L'abbinamento vive in blog-alternates.mjs.
+//
+// Se l'articolo non ha controparte dichiarata non si emette nulla e lo si
+// segnala a console: meglio nessun hreflang che un hreflang verso un URL
+// inesistente, che Google scarterebbe invalidando anche l'altro lato.
+function renderHreflang(post) {
+  const altId = ALTERNATE_IDS[post.id];
+  if (!altId) {
+    console.warn(`generate-blog-pages: nessuna controparte in blog-alternates.mjs per "${post.id}", hreflang non emesso per questa pagina.`);
+    return "";
+  }
+  const selfHref = `${SITE_URL}/post/${post.slug}.html`;
+  const altHref = `${ALT_SITE_URL}/post/${slugify(altId)}.html`;
+  const xDefaultHref = LANG === "it" ? selfHref : altHref;
+  return [
+    `    <link rel="alternate" hreflang="${LANG}" href="${escapeAttr(selfHref)}" />`,
+    `    <link rel="alternate" hreflang="${ALT_LANG}" href="${escapeAttr(altHref)}" />`,
+    `    <link rel="alternate" hreflang="x-default" href="${escapeAttr(xDefaultHref)}" />`,
+  ].join("\n");
+}
+
 function renderPage(post, idToSlug) {
   const slug = post.slug;
   const url = `${SITE_URL}/post/${slug}.html`;
@@ -301,6 +329,7 @@ function renderPage(post, idToSlug) {
     <title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeAttr(description)}" />
     <link rel="canonical" href="${escapeAttr(url)}" />
+${renderHreflang(post)}
 
     <meta property="og:type" content="article" />
     <meta property="og:title" content="${escapeAttr(post.titolo)}" />

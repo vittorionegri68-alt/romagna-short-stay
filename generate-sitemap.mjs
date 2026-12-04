@@ -16,6 +16,7 @@
 import { readFileSync, writeFileSync, copyFileSync, unlinkSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
+import { ALTERNATE_IDS } from "./blog-alternates.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -63,6 +64,25 @@ function renderUrl(loc, lastmod, alternates) {
     .join("\n");
 }
 
+// Alternate per articolo: stessa tabella (blog-alternates.mjs) e stessa regola
+// usate da generate-blog-pages.mjs, cosi' hreflang nella sitemap e hreflang
+// nell'HTML non possono divergere. x-default punta alla versione italiana.
+// Senza controparte dichiarata non si emette nulla, come nelle pagine /post/.
+function postAlternates(p) {
+  const altId = ALTERNATE_IDS[p.id];
+  if (!altId) {
+    console.warn(`generate-sitemap: nessuna controparte in blog-alternates.mjs per "${p.id}", alternate non emessi per questo URL.`);
+    return [];
+  }
+  const selfHref = `${SITE_URL}/post/${slugify(p.id)}.html`;
+  const altHref = `${ALT_SITE_URL}/post/${slugify(altId)}.html`;
+  return [
+    { lang: LANG, href: selfHref },
+    { lang: ALT_LANG, href: altHref },
+    { lang: "x-default", href: LANG === "it" ? selfHref : altHref },
+  ];
+}
+
 // Pagina statica indicizzabile servita da public/: va in sitemap come la home.
 const STATIC_PAGE = "/about.html";
 const ALT_STATIC_PAGE = "/chi-siamo.html";
@@ -80,9 +100,12 @@ async function main() {
     renderUrl(`${SITE_URL}${STATIC_PAGE}`, todayISO(), [
       { lang: LANG, href: `${SITE_URL}${STATIC_PAGE}` },
       { lang: ALT_LANG, href: `${ALT_SITE_URL}${ALT_STATIC_PAGE}` },
-      { lang: "x-default", href: `${SITE_URL}${STATIC_PAGE}` },
+      // x-default alla versione italiana, come la home e come dichiara il lato
+      // IT per la stessa coppia. Prima puntava alla versione EN: due x-default
+      // in conflitto per lo stesso gruppo, che Google scarta.
+      { lang: "x-default", href: `${ALT_SITE_URL}${ALT_STATIC_PAGE}` },
     ]),
-    ...visibili.map((p) => renderUrl(`${SITE_URL}/post/${slugify(p.id)}.html`, p.data)),
+    ...visibili.map((p) => renderUrl(`${SITE_URL}/post/${slugify(p.id)}.html`, p.data, postAlternates(p))),
   ];
 
   const xml = [
