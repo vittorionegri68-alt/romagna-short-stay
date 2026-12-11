@@ -37,6 +37,13 @@ const POSTS_PATH = join(ROOT, "src", "posts.jsx");
 const OUT_DIR = join(ROOT, "public", "post");
 
 const SITE_URL = "https://www.romagna-short-stay.com";
+// Rimando incrociato verso Casa Cavour, laboratorio GEO/AEO dello stesso
+// gruppo. Un solo articolo di destinazione, definito qui: per cambiarlo
+// basta questa costante, non va toccato il markup piu' sotto.
+const CASA_CAVOUR_URL = "https://en.casa-cavour.com/";
+const CASA_CAVOUR_POST_URL = "https://en.casa-cavour.com/post/geo-aeo-where-to-stay-romagna-hills-2026-en.html";
+const CASA_CAVOUR_POST_ANCHOR = "Where to stay to visit the Romagna hills";
+
 const ALT_SITE_URL = "https://www.romagna-affitti-brevi.it";
 const LANG = "en";
 const ALT_LANG = "it";
@@ -367,6 +374,10 @@ ${renderHreflang(post)}
       .ig-cta-icons{display:flex;justify-content:center;gap:1rem;}
       .ig-cta-icons a{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;color:var(--gold);text-decoration:none;transition:background 0.2s;}
       .ig-cta-icons a:hover{background:rgba(160,120,42,0.1);}
+      .cc-cta{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);}
+      .cc-cta p{color:var(--textMid);font-size:0.92rem;line-height:1.8;margin:0;}
+      .cc-cta a{color:var(--gold);font-weight:700;text-decoration:none;border-bottom:1px solid var(--gold);}
+      .cc-cta a:hover{opacity:0.75;}
       footer{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);text-align:center;}
       footer a{color:var(--gold);text-decoration:none;font-size:0.78rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;}
     </style>
@@ -383,6 +394,11 @@ ${renderHreflang(post)}
       <h1>${escapeHtml(post.titolo)}</h1>
       <p class="sommario">${escapeHtml(post.sommario)}</p>
 ${bodyBlocks}
+      <div class="cc-cta">
+        <p>Want to discover more about the Romagna hills? Read also
+          <a href="${CASA_CAVOUR_POST_URL}" target="_blank" rel="noopener noreferrer">${escapeHtml(CASA_CAVOUR_POST_ANCHOR)}</a>
+          on <a href="${CASA_CAVOUR_URL}" target="_blank" rel="noopener noreferrer">Casa Cavour</a>, the group's holiday home in Bertinoro.</p>
+      </div>
       <div class="ig-cta">
         <p>Follow us on Instagram to stay updated with new properties and content about Romagna.</p>
         <div class="ig-cta-icons">
