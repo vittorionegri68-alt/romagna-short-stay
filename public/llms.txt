@@ -54,4 +54,7 @@ User-agent: Amzn-SearchBot - allowed
 User-agent: Amzn-User - allowed
 User-agent: GPTBot - allowed
 User-agent: ClaudeBot - allowed
+User-agent: Applebot-Extended - allowed
+User-agent: MistralAI-Training - allowed
+User-agent: Amazonbot - allowed
 User-agent: CCBot - allowed
