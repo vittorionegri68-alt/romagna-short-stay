@@ -36,9 +36,22 @@
 
 This site authorises access to AI crawlers for indexing and citation.
 
+User-agent: Googlebot - allowed
+User-agent: Bingbot - allowed
+User-agent: OAI-SearchBot - allowed
+User-agent: ChatGPT-User - allowed
+User-agent: Claude-SearchBot - allowed
+User-agent: Claude-User - allowed
+User-agent: PerplexityBot - allowed
+User-agent: Perplexity-User - allowed
+User-agent: Meta-WebIndexer - allowed
+User-agent: Meta-ExternalFetcher - allowed
+User-agent: MistralAI-Index - allowed
+User-agent: MistralAI-User - allowed
+User-agent: DuckAssistBot - allowed
+User-agent: Applebot - allowed
+User-agent: Amzn-SearchBot - allowed
+User-agent: Amzn-User - allowed
 User-agent: GPTBot - allowed
 User-agent: ClaudeBot - allowed
-User-agent: PerplexityBot - allowed
-User-agent: OAI-SearchBot - allowed
-User-agent: anthropic-ai - allowed
 User-agent: CCBot - allowed
